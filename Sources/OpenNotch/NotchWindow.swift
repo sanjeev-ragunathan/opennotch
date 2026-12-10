@@ -100,7 +100,7 @@ final class NotchScreenWindow {
     static func signature(_ screen: NSScreen, _ settings: AppSettings) -> String {
         let notched = screen.safeAreaInsets.top > 0
         return [screen.stableKey, "\(screen.frame)", "\(screen.visibleFrame)", "\(screen.safeAreaInsets.top)",
-                settings.position.rawValue, notched ? "notch" : settings.noNotchStyle.rawValue].joined(separator: "|")
+                settings.edge(for: screen.stableKey).rawValue, notched ? "notch" : settings.noNotchStyle.rawValue].joined(separator: "|")
     }
 
     init(screen: NSScreen, store: SessionStore, settings: AppSettings) {
@@ -127,7 +127,7 @@ final class NotchScreenWindow {
 
     func show() {
         close()
-        let edge = settings.position
+        let edge = settings.edge(for: display)
         let geo = NotchGeometry.of(screen, noNotch: settings.noNotchStyle, edge: edge)
         // The window runs the whole length of the edge, so the bar can be dragged anywhere on it.
         // Bottom sits on the screen's very bottom edge, like the notch on the top edge (it shows

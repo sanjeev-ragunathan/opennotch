@@ -2,6 +2,7 @@
 
 ## Unreleased
 
+- **An edge for each display** ([#16](https://github.com/sanjeev-ragunathan/opennotch/issues/16)): Settings → General → Displays has a Top / Bottom / Left / Right picker under each display that's on, so the laptop can keep the notch on top while an external display has it on the left. Displays you haven't set keep the edge you had. Reset position moved there too and now resets every bar.
 - **Settings no longer make the notch jump:** changing a display or the no-notch look used to rebuild every bar, so they all blinked and jumped. Now only a bar that really changes is rebuilt (moving it to another edge, or Reset position, still moves it).
 - **On every display you want** ([#14](https://github.com/sanjeev-ragunathan/opennotch/issues/14)): Settings → General → Displays has a switch for each connected display. The main display is on by default (the built-in one with the notch, or the one with the menu bar); turn on extended displays and each gets its own bar. The panel opens on the display you click (the shortcut and menu open it where the mouse is). Replaces "Use on Macs without a notch".
 - **Needs you looks like a stack again:** the cards waiting behind the front one are as tall as it and peek out below, so the stack shows whatever the card's height.

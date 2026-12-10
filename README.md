@@ -48,7 +48,7 @@ On a Mac without a notch (MacBook Air M1, iMac, an external display), OpenNotch 
 | <img src="docs/snapshots/edge-bottom.png" width="420" alt="Docked to the bottom edge"> | <img src="docs/snapshots/edge-left-note.png" width="300" alt="Docked to the left edge, with a note"> |
 |---|---|
 
-Prefer it somewhere else? **Settings → General → Position** puts it on the **bottom**, **left** or **right** edge instead. It keeps the same shape and sits right on that edge of the screen. On the sides, the pieces stack and the panel slides out sideways.
+Prefer it somewhere else? **Settings → General → Displays → Edge** puts it on the **bottom**, **left** or **right** edge instead. It keeps the same shape and sits right on that edge of the screen. On the sides, the pieces stack and the panel slides out sideways. Each display has its own edge, so the laptop can keep it around the notch while an external display has it on the left.
 
 Then **drag the bar** to anywhere along that edge, and it stays there. On the top edge, drag it away from the notch to stand on its own, or drop it over the notch to put it back around the camera. **Reset position** in Settings returns it to the default spot.
 

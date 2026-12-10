@@ -49,6 +49,9 @@ final class AppDelegate: NSObject, NSApplicationDelegate, NSMenuDelegate {
         settings.$position.dropFirst().sink { [weak self] _ in
             DispatchQueue.main.async { self?.notch.show() }
         }.store(in: &cancellables)
+        settings.$displayEdges.dropFirst().sink { [weak self] _ in
+            DispatchQueue.main.async { self?.notch.show() }
+        }.store(in: &cancellables)
         settings.$placementResets.dropFirst().sink { [weak self] _ in
             DispatchQueue.main.async { self?.notch.show(rebuild: true) }
         }.store(in: &cancellables)
