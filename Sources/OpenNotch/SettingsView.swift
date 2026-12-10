@@ -290,22 +290,6 @@ private struct GeneralPane: View {
             Section {
                 Toggle("Launch at login", isOn: Binding(get: { settings.launchAtLogin }, set: { settings.launchAtLogin = $0 }))
                 Toggle("Soft sound when a session needs you", isOn: $settings.sound)
-                Picker(selection: $settings.position) {
-                    Text("Top").tag(DockEdge.top)
-                    Text("Bottom").tag(DockEdge.bottom)
-                    Text("Left").tag(DockEdge.left)
-                    Text("Right").tag(DockEdge.right)
-                } label: {
-                    Text("Position")
-                    Text("Drag the bar to move it along that edge. On top, drop it over the notch to put it back around the camera.")
-                }
-                .pickerStyle(.segmented)
-                LabeledContent {
-                    Button("Reset position") { settings.resetPlacement() }
-                } label: {
-                    Text("Moved it?")
-                    Text("Puts it back in the default spot on this edge.")
-                }
                 Toggle(isOn: $settings.stayOnSpaces) {
                     Text("Stay visible while switching Spaces")
                     Text("Keeps the notch in place when you swipe between desktops or full-screen apps, like the menu bar. Uses a private macOS feature; turn off if anything looks wrong.")
@@ -386,6 +370,20 @@ private struct DisplaysSection: View {
                     Text(s.localizedName)
                     Text(detail(s))
                 }
+                if Displays.isOn(s, settings) {
+                    Picker(selection: Binding(get: { settings.edge(for: s.stableKey) },
+                                              set: { settings.setEdge($0, for: s.stableKey) })) {
+                        Text("Top").tag(DockEdge.top)
+                        Text("Bottom").tag(DockEdge.bottom)
+                        Text("Left").tag(DockEdge.left)
+                        Text("Right").tag(DockEdge.right)
+                    } label: {
+                        Text("Edge")
+                        Text(s.safeAreaInsets.top > 0 ? "On top, it sits around the notch." : "Which side of this display it sits on.")
+                    }
+                    .pickerStyle(.segmented)
+                    .padding(.leading, 16)
+                }
             }
             if !screens.contains(where: { Displays.isOn($0, settings) }) {
                 Text("OpenNotch is hidden on every display. It's still in the menu bar.")
@@ -394,6 +392,12 @@ private struct DisplaysSection: View {
             Picker("On displays without a notch, look like", selection: $settings.noNotchStyle) {
                 Text("A notch").tag(NoNotchStyle.notch)
                 Text("A floating pill").tag(NoNotchStyle.pill)
+            }
+            LabeledContent {
+                Button("Reset position") { settings.resetPlacement() }
+            } label: {
+                Text("Moved it?")
+                Text("Drag a bar to move it along its edge; on top, drop it over the notch to put it back around the camera. This puts every bar back in its default spot.")
             }
         } header: {
             Text("Displays")

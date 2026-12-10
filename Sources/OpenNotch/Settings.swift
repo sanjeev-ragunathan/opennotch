@@ -70,7 +70,10 @@ final class AppSettings: ObservableObject {
     /// Displays switched on or off by hand (by display key). The rest follow the default:
     /// only the main display (see `Displays`).
     @Published var displayChoices: [String: Bool] { didSet { save("displayChoices", displayChoices) } }
+    /// The edge for displays that don't have their own (Settings → Displays).
     @Published var position: DockEdge { didSet { save("position", position.rawValue) } }
+    /// Each display's own edge, by display key (raw `DockEdge` values).
+    @Published var displayEdges: [String: String] { didSet { save("displayEdges", displayEdges) } }
     @Published var noNotchStyle: NoNotchStyle { didSet { save("noNotchStyle", noNotchStyle.rawValue) } }
     /// Keep the notch visible while swiping between Spaces / full-screen apps.
     @Published var stayOnSpaces: Bool { didSet { save("stayOnSpaces", stayOnSpaces) } }
@@ -107,6 +110,7 @@ final class AppSettings: ObservableObject {
         externalDisplays = d.object(forKey: "externalDisplays") as? Bool ?? true
         displayChoices = d.dictionary(forKey: "displayChoices") as? [String: Bool] ?? [:]
         position = DockEdge(rawValue: d.string(forKey: "position") ?? "") ?? .top
+        displayEdges = d.dictionary(forKey: "displayEdges") as? [String: String] ?? [:]
         noNotchStyle = NoNotchStyle(rawValue: d.string(forKey: "noNotchStyle") ?? "") ?? .notch
         stayOnSpaces = d.object(forKey: "stayOnSpaces") as? Bool ?? true
         doneClearsAfter = d.object(forKey: "doneClearsAfter") as? Int ?? 0
@@ -125,11 +129,18 @@ final class AppSettings: ObservableObject {
         all[placementKey(edge, display)] = value
         d.set(all, forKey: "placements")
     }
-    /// Back to the default spot on the current edge, on every display.
+    /// Every bar back to the default spot on its edge, on every display.
     func resetPlacement() {
-        let all = (d.dictionary(forKey: "placements") as? [String: Double] ?? [:]).filter { !$0.key.hasPrefix("\(position.rawValue)@") }
-        d.set(all, forKey: "placements")
+        d.removeObject(forKey: "placements")
         placementResets += 1
+    }
+
+    // MARK: Edge, per display
+    func edge(for display: String) -> DockEdge {
+        displayEdges[display].flatMap(DockEdge.init(rawValue:)) ?? position
+    }
+    func setEdge(_ edge: DockEdge, for display: String) {
+        displayEdges[display] = edge.rawValue
     }
 
     func shows(_ m: Meter) -> Bool { meters.contains(m) }
