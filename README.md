@@ -19,6 +19,39 @@ You'll know the moment something finishes or needs you, without hunting through 
 
 ---
 
+## Features
+
+**See everything at a glance**
+- 🟢 **Live sessions** from the terminal, VS Code / Cursor and the Claude desktop app: running, needs you, idle
+- 🏷️ **Real session names** ("Fix login tests"), not just folder names
+- 🟠 **Needs you** when a session finishes, asks a question or wants permission, with its last message
+- 🔁 **Subagents** running, and **total tokens** (matches Claude Code's `/stats`)
+- 👾 **Bit**, a pixel mascot that types, waves, celebrates and sleeps with your sessions
+
+**Jump straight in**
+- 🎯 **One click** opens the exact Terminal / iTerm tab, VS Code / Cursor window or Claude desktop session
+- 🔔 **Drop-down note** when something finishes; click it to go there
+- ⌨️ **⌥⌘N** opens the panel from anywhere
+
+**Usage and your Mac**
+- 📊 **5-hour and weekly limits** with reset times, kept fresh from any app (no tokens used)
+- 🖥️ **CPU, GPU and RAM** used; pick which meters show
+
+**Fits your setup**
+- 📐 **Any edge:** top (around the notch), bottom, left or right, **per display**
+- ✋ **Drag the bar** anywhere along its edge; each display remembers its spot
+- 🖥️ **Multiple displays:** a switch per display; the panel opens where you click
+- ⬛ **No notch?** It draws one (or a floating pill) on any Mac or external display
+- 🧩 **Your layout:** drag bar pieces either side of the camera; Stack + Focus or Compact panel
+- 🌌 **Stays put** while you switch Spaces and full-screen apps
+
+**Private and light**
+- 🔒 **Everything stays on your Mac:** no account, no telemetry
+- ⚡ **Async hooks** that never slow Claude Code down; easy to remove
+- ⬆️ **Optional one-click updates** (off by default)
+
+---
+
 ## What you see
 
 ### The bar, around the camera
